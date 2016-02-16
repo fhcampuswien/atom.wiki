@@ -9,11 +9,6 @@ I'm gonna explain my dev-setup here. This is probably not the only possible setu
 
 ## Manual Download Dependencies
 
-### gwt-ent
-https://code.google.com/p/gwt-ent/downloads --> gwtent2.0 RC1(GWT2.3).zip
-
-mvn install:install-file -DgroupId=gwtent -DartifactId=gwtent -Dversion=2.0_RC1_GWT2.3 -DgeneratePom=true -Dfile=gwtent2.0_RC1(GWT2.3).jar" -Dpackaging=jar
-
 ### properitary database driver, in my case Microsoft SQL
 http://www.microsoft.com/de-at/download/details.aspx?id=11774 --> sqljdbc_4.0.2206.100_enu.tar.gz
 
@@ -31,8 +26,12 @@ mvn install:install-file -DgroupId=com.microsoft.sqlserver.jdbc -DartifactId=sql
 7. Add your modifications ;) -> to define your data structure add subclasses to DomainObject or FeaturedObject inside of the atom-domain project.
 
 ### for deploying
-run maven clean package on the top project "atom" to get a war file (inside atom-server/target) that you can deploy to an application server like tomcat
+run maven clean install on the top project "atom" to get a war file (inside atom-server/target) that you can deploy to an application server like tomcat
 
 ### for debugging
-1. right click the "atom-server tomcat7 run -Ddev.launch" file in the root of the project "atom-server" and select debug as -> "atom-server tomcat7 run -Ddev"
-2. right click on one of the launch files in the root of the project "atom-client" and select debug as -> the name of the file.
+
+In the root of the parent project "atom" there are 2 launch config files:
+
+1. Debug "atom-server tomcat7 run -Ddev.launch"
+2. Run "atom-client superdev codeserver.launch"
+3. Open https://localhost:8843 in a chrome instance started with the command line switch --allow-running-insecure-content
